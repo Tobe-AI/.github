@@ -38,7 +38,7 @@ body:
     id: env
     attributes:
       label: 환경
-      description: 재현에 필요한 버전·운영체제·실행 환경만 적습니다. 내부 호스트 이름이나 장비 식별자는 생략합니다.
+      description: 재현에 필요한 버전·운영체제·실행 환경을 적습니다. 공개 저장소라면 내부 호스트 이름이나 장비 식별자는 생략합니다.
   - type: dropdown
     id: severity
     attributes:
