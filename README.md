@@ -24,4 +24,4 @@
 
 ## 양식 변경 확인
 
-`ruby scripts/check-templates.rb`로 이슈 양식의 YAML 구조, GitHub 지원 키·필드 타입, `projects` 미지정, 중복되지 않는 유효한 `id`·이름·라벨, 미리 채우지 않은 유효한 필수 입력, 빈 이슈 허용(`blank_issues_enabled: true`), PR 템플릿의 안내 주석과 제목·`PASS`/`FAIL`/`NOT RUN`·`Closes`/`Part of` 예시를 확인합니다. 섹션 제목 문구나 순서 자체는 고정하지 않습니다. `ruby scripts/test-check-templates.rb`로 양·음성 fixture 회귀를 함께 확인합니다. 이 검사는 조직 설정이나 GitHub UI의 상속·권한 동작을 검증하지 않습니다. 변경이 병합된 뒤 자체 양식이 없는 저장소의 이슈 선택 화면과 PR 작성 화면에서 적용을 확인하세요.
+`ruby scripts/check-templates.rb`로 이슈 양식의 YAML 구조, GitHub 지원 키·필드 타입, `projects` 미지정, 중복되지 않는 유효한 `id`·이름·라벨, 미리 채우지 않은 유효한 필수 입력, 빈 이슈 허용(`blank_issues_enabled: true`), PR 템플릿의 최소 5개의 중복 없는 `##` 섹션 머리글, 안내 주석과 제목·`PASS`/`FAIL`/`NOT RUN`·`Closes`/`Part of` 예시를 확인합니다. 섹션 제목 문구나 순서 자체는 고정하지 않습니다. `ruby scripts/test-check-templates.rb`로 양·음성 fixture 회귀를 함께 확인합니다. 이 검사는 조직 설정이나 GitHub UI의 상속·권한 동작을 검증하지 않습니다. 변경이 병합된 뒤 자체 양식이 없는 저장소의 이슈 선택 화면과 PR 작성 화면에서 적용을 확인하세요.

@@ -42,6 +42,7 @@ ELEMENT_SCHEMA = {
 FIELD_ID_PATTERN = /\A[A-Za-z0-9_-]+\z/.freeze
 PLACEHOLDER_ONLY = /\A(?:todo|tbd|fixme|xxx|placeholder|example|n\/a|none|test|- \[ \]|<[^<>\n]+>|[-*•_.!?0-9\s()\[\]<>]+)\z/i.freeze
 MIN_ISSUE_FORMS = 3
+MIN_PR_HEADINGS = 5
 TITLE_TYPES = %w[feat fix refactor test docs chore].freeze
 TITLE_EXAMPLE_PATTERN = /\b(?:#{TITLE_TYPES.join("|")}):\s+([^\n]+)/.freeze
 VERIFICATION_STATUSES = %w[PASS FAIL].push("NOT RUN").freeze
@@ -423,8 +424,8 @@ def validate_pr_template(path, errors)
   visible = without_fences.gsub(/<!--.*?-->/m, "")
 
   headings = visible.scan(/^##[ \t]+(.+)$/).flatten.map(&:strip).reject(&:empty?)
-  if headings.length < 2
-    errors << "pull_request_template.md: expected at least 2 level-2 Markdown headings"
+  if headings.length < MIN_PR_HEADINGS
+    errors << "pull_request_template.md: expected at least #{MIN_PR_HEADINGS} level-2 Markdown headings, found #{headings.length}"
   end
   normalized_headings = headings.map(&:downcase)
   if normalized_headings.uniq != normalized_headings

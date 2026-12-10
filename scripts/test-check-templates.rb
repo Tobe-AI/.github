@@ -151,6 +151,12 @@ check_fail.call("PR missing Part of example", "non-closing reference example") d
   write_utf8(pr_path, read_utf8(pr_path).gsub(/.*Part of.*\n/, ""))
 end
 
+check_fail.call("PR fewer than 5 level-2 headings", "expected at least 5 level-2 Markdown headings") do |dir|
+  pr_path = File.join(dir, ".github", "pull_request_template.md")
+  content = read_utf8(pr_path).sub(/\n## 리뷰어가 특히 봐 줬으면 하는 곳\n<!--.*?-->\n/m, "\n")
+  write_utf8(pr_path, content)
+end
+
 check_fail.call("PR duplicate level-2 heading", "duplicate level-2 Markdown heading") do |dir|
   pr_path = File.join(dir, ".github", "pull_request_template.md")
   write_utf8(pr_path, "#{read_utf8(pr_path)}\n\n## 왜\n")
