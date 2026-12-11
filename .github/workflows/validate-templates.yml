@@ -17,3 +17,4 @@ jobs:
         with:
           persist-credentials: false
       - run: ruby scripts/check-templates.rb
+      - run: ruby scripts/test-check-templates.rb
