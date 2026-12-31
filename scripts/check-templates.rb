@@ -392,36 +392,20 @@ def validate_config(path, errors)
   end
 end
 
-def extract_html_comments(text, errors)
-  comments = []
-  cursor = 0
-  while cursor < text.length
-    open_idx = text.index("<!--", cursor)
-    close_idx = text.index("-->", cursor)
-    if close_idx && (open_idx.nil? || close_idx < open_idx)
-      errors << "pull_request_template.md: unexpected closing HTML comment '-->'"
-      return comments
-    end
-    break unless open_idx
-
-    end_idx = text.index("-->", open_idx + 4)
-    unless end_idx
-      errors << "pull_request_template.md: unclosed HTML comment '<!--'"
-      return comments
-    end
-    comments << text[(open_idx + 4)...end_idx]
-    cursor = end_idx + 3
-  end
-  comments
-end
-
 def validate_pr_template(path, errors)
   content = read_utf8(path, "pull_request_template.md", errors)
   return unless content
 
   without_fences = content.gsub(/^```.*?^```[ \t]*$/m, "")
-  comments = extract_html_comments(without_fences, errors)
-  visible = without_fences.gsub(/<!--.*?-->/m, "")
+  comments = []
+  visible = without_fences.gsub(/<!--(.*?)-->|<!--|-->/m) do |token|
+    case token
+    when "<!--" then errors << "pull_request_template.md: unclosed HTML comment '<!--'"
+    when "-->" then errors << "pull_request_template.md: unexpected closing HTML comment '-->'"
+    else comments << Regexp.last_match(1)
+    end
+    ""
+  end
 
   headings = visible.scan(/^##[ \t]+(.+)$/).flatten.map(&:strip).reject(&:empty?)
   if headings.length < MIN_PR_HEADINGS

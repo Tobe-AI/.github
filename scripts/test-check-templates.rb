@@ -120,6 +120,11 @@ check_fail.call("PR guidance comments stripped", "missing HTML guidance comments
   write_utf8(pr_path, read_utf8(pr_path).gsub(/<!--.*?-->/m, ""))
 end
 
+check_fail.call("PR stray comment ending between valid comments", "unexpected closing HTML comment") do |dir|
+  pr_path = File.join(dir, ".github", "pull_request_template.md")
+  write_utf8(pr_path, read_utf8(pr_path).sub("-->", "--> -->"))
+end
+
 check_fail.call("PR unclosed HTML comment", "unclosed HTML comment") do |dir|
   pr_path = File.join(dir, ".github", "pull_request_template.md")
   write_utf8(pr_path, "#{read_utf8(pr_path)}\n<!-- 열린 주석")
